@@ -120,6 +120,7 @@ section.blk{padding:52px 0 6px}
 .plug-detail p{color:var(--ink2);font-size:15px;margin:0 0 12px}
 .plug-detail ul{margin:0;padding-left:18px;color:var(--ink2);font-size:14px}
 .plug-detail li{margin:3px 0}
+.plug-detail img{width:100%;border:1px solid var(--line);border-radius:10px;margin-top:16px;display:block}
 
 /* terminal */
 .term{background:var(--code-bg);color:var(--code-ink);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
@@ -178,6 +179,7 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:28px 0 40px;colo
     <a href="#features" class="hide-m">特性</a>
     <a href="#plugins">插件</a>
     <a href="#terminal" class="hide-m">终端</a>
+    <a href="#more" class="hide-m">进阶</a>
     <a href="#install">安装</a>
     <a href="https://github.com/rheatin/Purah" target="_blank" rel="noopener" style="font-weight:700;color:var(--ink)">GitHub ↗</a>
   </div>
@@ -251,6 +253,21 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:28px 0 40px;colo
   </div>
   <div class="term-presets" id="termPresets"></div>
   <p class="term-note">输入 <span class="mono">???</span> 则解释上一条命令及其退出状态。建议若引用了本机未安装的程序（比如 macOS 14.4 已删除的 airport），Purah 会把这个事实发回模型纠正一轮，而不是给你一条跑不了的命令。与「脚本跑道」共用同一套 AI 设置：描述一句维护任务，即可生成可编辑、经 zsh -n 语法检查的脚本草稿，保存前什么都不会运行。</p>
+</section>
+
+<section class="blk wrap" id="more">
+  <div class="sec-head">
+    <h2>再往深一层</h2>
+    <p>这些功能不抢眼，却是重度用户真正留下来的理由：</p>
+  </div>
+  <div class="grid">
+    <div class="card"><span class="tag o">导轨</span><h3>堆叠、呼吸与分页</h3><p>模块可以像文件夹一样折叠成堆叠（Stack）；空间不够时开启动态呼吸，悬停的模块弹性展开、邻居自动让位；还不够就溢出到第二页，边缘有传送门翻页。模块再多，边缘也从容。</p></div>
+    <div class="card"><span class="tag o">备份</span><h3>配置备份与还原</h3><p>整套工作区布局、全局快捷键与每个插件的偏好设置，一键导出为便携 JSON 文件；换一台 Mac 导入即复原，也支持一键恢复出厂设置。</p></div>
+    <div class="card"><span class="tag t">提醒</span><h3>分级提醒与安静时段</h3><p>提醒开关是三级级联：总开关 → 呈现渠道（边缘信标 / Toast / 声音）→ 单个插件。某个插件太吵可以单独静音，它的渠道设置会保留，重新打开即恢复；安静时段内事件照常记录，只是不出声打扰。</p></div>
+    <div class="card"><span class="tag t">隐私</span><h3>数据不出本机</h3><p>剪贴板、便签、布局与偏好全部存放在本地，没有账号、没有云同步。AI 是唯一可能出门的部分，而供应商由你选：端侧模型、本地 CLI、本地 Ollama 都能全程离线。</p></div>
+    <div class="card"><span class="tag a">开发</span><h3>自己写插件</h3><p>零依赖 C-ABI 外部插件 SDK，第三方插件与内置插件同权：导轨条、胶囊卡片、声明式顶栏与设置页都由宿主统一接管。也可以用 Dev: Load Package… 即时热加载 SPM 源码包，改完立刻看效果。仓库附完整开发指南与示例插件。</p></div>
+    <div class="card"><span class="tag a">引导</span><h3>五步上手引导</h3><p>第一次启动的引导不做功能巡演，而是带你做成五件小事：装上第一个插件、用边缘唤出它、把两个插件堆叠、看同一个插件的两种形态、调好防误触与权限。做完，你的手已经会用了。</p></div>
+  </div>
 </section>
 
 <section class="blk wrap">
@@ -338,16 +355,16 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:28px 0 40px;colo
 
   /* ---------- plugins ---------- */
   var plugins=[
-    {name:"AI 助手",en:"AI Assistant",desc:"多供应商 AI 工作台：一句话生成日历条目、逐词 diff 润色文本，模型动手之前你先看清它要写什么。",points:["端侧 Apple Intelligence（FoundationModels）","本地 CLI Agent：claude / pi / codex 及自定义","OpenAI / Anthropic / Ollama HTTP API","抓取当前选中内容、自定义角色提示词、本地文件技能与 MCP 集成"]},
-    {name:"硬件监控",en:"Hardware Vitals",desc:"Darwin / IOKit 深度遥测，一眼看清这台 Mac 正在发生什么——以及是谁在占用它。",points:["CPU / GPU / 内存 / 电池健康与循环次数 2×2 总览","芯片、核心数、系统、硬盘、运行时间等机器档案行","CPU/GPU 温度历史、磁盘读写吞吐","全宽网络 I/O + Wi-Fi 频段、信号历史、延迟与丢包","每个标签页下都有进程占用排行"]},
-    {name:"投递架",en:"Drop Shelf",desc:"桌面中转架：把文件拖进来暂存、打包、再送出去，两个文件夹拖进来就能得到一个压缩包。",points:["三区拖放：链接 / 移动（可一键撤销）/ AirDrop","框选多选、批量拖出、一键 ZIP","可固定的交互式悬浮预览侧栏"]},
-    {name:"剪贴板",en:"Clipboard",desc:"即时可查的剪贴板历史：颜色有预览、JSON 自动美化、搜索是模糊匹配。",points:["颜色格式预览与图片缓存","JSON 自动格式化","即时模糊搜索、框选多选与批量拖出"]},
-    {name:"快速笔记",en:"Quick Notes",desc:"Typora 式实时 Markdown 编辑，边打边存，一个标签归档，一键导出 .md。",points:["实时渲染 Markdown 与可调表格","粘贴图片、即时搜索","一键导出 .md 文件"]},
-    {name:"边缘终端",en:"Terminal",desc:"基于 SwiftTerm 的多标签常驻 Shell，完整的 VT100/Xterm 仿真，Starship 与 Nerd Font 字形俱全。",points:["一键 cd 到 Finder 当前文件夹","实时字体缩放","自然语言命令 ?? / ???（见下方演示）"]},
-    {name:"动态音频",en:"Dynamic Audio",desc:"通用播放控制器 + 沿屏幕边缘流动的波形，歌词实时同步还能纠错。",points:["Apple Music、Spotify 与系统 Now Playing","60/120 FPS 流畅可视化与流体进度条","LRCLIB + 网易云歌词，多候选打分、±0.5s 对时与版本切换"]},
-    {name:"日历时间线",en:"Calendar Timeline",desc:"全天议程时间线，会议链接自动识别——下一场会，一键加入。",points:["Zoom / Meet / Teams 链接检测","与系统日历同步","事件开始时底边升起提醒胶囊"]},
-    {name:"提醒与待办",en:"Reminders & Todos",desc:"与系统「提醒事项」打通的清单，一点即完成，不再多养一个孤岛 App。",points:["系统 Reminders 双向集成","一点完成","与日历抽屉并排呈现今天的全貌"]},
-    {name:"脚本跑道",en:"Script Runway",desc:"开发者日常维护的快捷跑道：一句话描述任务，它起草 zsh 脚本，你审完再存。",points:["一句话生成名称、图标、说明与多行脚本","zsh -n 语法检查 + PATH 真实解析，缺工具提前报告","本地风险分类：safe / caution / dangerous","草稿直接落在表单里，逐字可改，保存前不运行"]}
+    {name:"AI 助手",en:"AI Assistant",gif:"12-ai-action.gif",desc:"多供应商 AI 工作台就住在屏幕边缘：选中任何文本、把文件拖进来，或者直接说一句话要办的事——它先把方案摆给你看，你点头才落盘。润色走逐词 Diff，改了哪几个词一目了然。",points:["三种供应商：端侧 Apple Intelligence（FoundationModels，需 macOS 26）、本地 CLI Agent（claude / pi / codex 及自定义命令）、OpenAI / Anthropic / Ollama HTTP API","一句话成事：口述需求生成日历条目草案，卡片写清保存之后会是什么样，确认才写入","逐词 Diff 润色：改动逐处标出，原文随时对照，原意不会被改丢","抓取最前端应用的文本与选区；文件拖到卡片上半区开新会话，拖到下半区追加为上下文","自定义角色提示词：拆出的角色 chip 直接在导轨行内作答，回答超出时悬停展开悬浮面板读全文","内置本地文件 Skill 与 MCP 服务器联动","隐私有底线：声明「仅本地」的内容若当前供应商做不到本地处理，请求会被直接拒绝，绝不悄悄发去云端","终端的 ?? 命令与脚本跑道共用同一套供应商与密钥设置，不用配第二遍"]},
+    {name:"硬件监控",en:"Hardware Vitals",gif:"11-vitals.gif",desc:"基于 Darwin / IOKit 的深度硬件遥测：不只是几个百分比，而是这台 Mac 的完整体征——谁在发热、谁在耗电、网络卡在哪一环，都能顺藤摸瓜找到进程。",points:["2×2 总览网格：CPU（用户态 / 系统态 / 负载）、GPU、内存（应用 / 联动 / 压缩 / 交换）、电池健康度与循环次数","机器档案行：芯片、核心数、系统版本、内存、固态盘、运行时长、风扇","CPU / GPU 温度时间图，看趋势而不只是瞬时值","全宽网络 I/O ＋ Wi-Fi 专区：SSID、信号强度时间图、连接速率、信道、延迟与丢包","磁盘读写吞吐实时曲线","每个标签页下方都有进程占用排行，发热元凶当场现形","导轨头部药丸可选显示哪一项指标，选择跨重启保留","某个指标的阈值告警太吵，可以只静音这一个插件的提醒，原设置不会丢"]},
+    {name:"投递架",en:"Drop Shelf",gif:"06-shelf.gif",desc:"桌面文件的临时中转站：随手把文件拖到屏幕边缘暂存，攒齐了再打包、移动或隔空投送。卡片按纵向分三区接应拖放，落点不同，处理方式不同。",points:["三区拖放：链接（只存引用、不复制文件）/ 移动（搬进 Purah 托管，一键撤销）/ AirDrop 直接发送","框选多选、批量拖出、一键打包 ZIP","可固定的交互式悬浮预览侧栏（👁），文件不用打开就能看","移动进来的文件是你的唯一副本：永不被自动清理，删除时走废纸篓而不是直接抹除","两个文件夹拖到一起，收拢成一个压缩包再发送"]},
+    {name:"剪贴板",en:"Clipboard",gif:"04-clipboard.gif",desc:"常驻的剪贴板历史：复制过的文本、颜色、图片都留着，滑开边缘就能搜回来。颜色有色块预览，JSON 自动排版，搜索是模糊匹配——记得大概就能找回。",points:["文本、颜色、图片统一留档，颜色条目带格式预览","JSON 自动美化排版，粘回去就是整齐的","即时模糊搜索，记个大概也能命中","框选多选、批量拖出、一键 ZIP 打包与 AirDrop","可固定的交互式悬浮预览侧栏（👁）","没有额外窗口：历史就住在边缘，用完即收"]},
+    {name:"快速笔记",en:"Quick Notes",gif:"05-notes.gif",desc:"Typora 式的即时 Markdown 编辑器：边打边渲染，落笔即存。临时想法、会议速记、草稿都有个顺手的地方，不必为了记一句话打开一个重型笔记软件。",points:["即时渲染 Markdown，所见即所得，不用切换预览","可调列宽的表格，速记数据也排得整齐","图片就地粘贴插入","单标签归档 ＋ 即时搜索，旧笔记找得回来","一键导出 .md 文件，数据永远是你自己的格式"]},
+    {name:"边缘终端",en:"Terminal",gif:"02-ai.gif",desc:"基于 SwiftTerm 的常驻终端就嵌在屏幕边缘：多标签、完整 VT100 / Xterm 仿真，滑开就是一个能干活的 shell。连 Esc 都会老老实实传给 shell，而不是把抽屉关掉。",points:["多标签页常驻，完整 VT100 / Xterm 仿真","一键 cd 到 Finder 当前最前端目录","实时字体缩放，Starship 与 Nerd Font 图标完整显示","自然语言命令 ?? / ???（下方有可以点的演示）","以托管 ZDOTDIR 启动：先读你的 .zshenv / .zshrc 再追加功能，不改动任何 dotfile","命令是否在运行由 shell 钩子如实上报，导轨上的活动扫光画的是真实状态，不是猜的"]},
+    {name:"动态音频",en:"Dynamic Audio",gif:"01-music.gif",desc:"全局播放控制 ＋ 沿屏幕边缘流动的实时波形：Apple Music、Spotify 与系统正在播放的媒体统一接管，歌词多源抓取，还会自己纠错。",points:["Apple Music、Spotify 与系统 Now Playing 统一控制","60 / 120 FPS 流体波形（SwiftUI Canvas 绘制），进度平滑拖拽","歌词双源：LRCLIB ＋ 网易云，多候选智能打分，选最准的一版","歌词可切换版本、±0.5s 时间轴微调、强制重抓，入口收在隐藏菜单里不碍眼","系统开启「减少动态效果」时，波形自动切换为静态 calm 条"]},
+    {name:"日历时间线",en:"Calendar Timeline",gif:"08-calendar.gif",desc:"今天的日程纵览就贴在边缘：下一场会还有多久、几点、从哪里进，会议链接自动从日程描述里提取出来；事件开始前，还有提醒胶囊从屏幕底边升起。",points:["当日日程纵向时间轴，与系统日历实时同步","自动提取会议链接：Zoom、腾讯会议、Google Meet、Teams 等","下一个会议：距离、时间、一键 Join","事件开始时底边升起 Toast 胶囊，也可选信标、涟漪或光晕样式","导轨上最多显示几条日程可调（2–6 条），密度自己定"]},
+    {name:"提醒与待办",en:"Reminders & Todos",gif:"07-alerts.gif",desc:"与系统「提醒事项」深度打通的清单：不用再多养一个孤岛待办 App。边缘滑开，就地勾选完成；和日历抽屉并排，就是今天的全貌。",points:["系统 Reminders 双向同步，在别处改了这里也跟着变","就地勾选完成，不用打开提醒事项 App","导轨上最多显示几条任务可调（2–10 条）","与日历并排呈现：会议和待办一眼看全"]},
+    {name:"脚本跑道",en:"Script Runway",gif:"03-scripts.gif",desc:"常用维护脚本的一键跑道：把反复敲的命令存成动作，点一下就跑。不会写也没关系——一句话描述任务，它起草 zsh 脚本，你逐行审完再保存。",points:["一句话生成：名称、图标、说明与多行 zsh 脚本一起填好，草稿就落在表单里，逐字可改","保存前先体检：zsh -n 只解析不执行；每个命令词按动作运行时真实 PATH 核对，缺的工具提前报告","本地风险分类 safe / caution / dangerous，危险脚本在保存之前就明说","脚本点名了本机不存在的工具或语法过不去，会带着原因回模型重写一次；再不行，问题也摆出来而不是藏起来","与 AI 助手共用同一套供应商与密钥配置"]}
   ];
   var list=document.getElementById("plugList"), detail=document.getElementById("plugDetail");
   plugins.forEach(function(p,i){
@@ -373,6 +390,7 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:28px 0 40px;colo
     var ul=document.createElement("ul");
     p.points.forEach(function(t){var li=document.createElement("li"); li.textContent=t; ul.appendChild(li);});
     detail.appendChild(h); detail.appendChild(en); detail.appendChild(d); detail.appendChild(ul);
+    if(p.gif){var im=document.createElement("img"); im.src="assets/demos/"+p.gif; im.alt=p.name+"实机演示"; im.loading="lazy"; detail.appendChild(im);}
   }
   renderPlugin(plugins[0]);
 
