@@ -178,7 +178,7 @@ body>nav{display:none!important}
 /* 桌面舞台：整张实机截图作底图，抽屉截图与底图共用同一坐标系（1470x956pt）与同一缩放 */
 .osx-stage{position:fixed;inset:0;z-index:0;overflow:hidden;background:#04070c}
 .osx-stage2{position:fixed;inset:0;z-index:60;overflow:hidden;pointer-events:none}
-.osx-in{position:absolute;left:50%;top:50%;width:max(100vw,153.77vh);aspect-ratio:1470/956;transform:translate(-50%,-50%)}
+.osx-in{position:absolute;left:50%;top:0;width:max(100vw,153.77vh);aspect-ratio:1470/956;transform:translateX(-50%)}
 .osx-bg{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none}
 .pod-zone{position:absolute;width:3.6%;z-index:40;cursor:pointer;pointer-events:auto}
 .pod-zone.L{left:0}.pod-zone.R{right:0}
@@ -217,16 +217,16 @@ body.od-open .osx-replay{opacity:0;pointer-events:none}
 
 <div class="osx-stage"><div class="osx-in"><img class="osx-bg" src="assets/pods/desktop-bg.webp" alt="" aria-hidden="true"></div></div>
 <div class="osx-stage2"><div class="osx-in">
-    <div class="pod-zone L" data-pod="vitals" style="top:2.93%;height:29.95%" role="button" aria-label="Hardware Vitals"></div>
-    <div class="pod-zone L" data-pod="shelf" style="top:28.66%;height:71.34%" role="button" aria-label="Drop Shelf"></div>
-    <div class="pod-zone L" data-pod="clipboard" style="top:28.03%;height:71.97%" role="button" aria-label="Clipboard"></div>
-    <div class="pod-zone L" data-pod="notes" style="top:30.75%;height:68.51%" role="button" aria-label="Quick Notes"></div>
-    <div class="pod-zone R" data-pod="calendar" style="top:3.14%;height:36.72%" role="button" aria-label="Calendar Timeline"></div>
-    <div class="pod-zone R" data-pod="todo" style="top:3.35%;height:34.73%" role="button" aria-label="Reminders & Todos"></div>
-    <div class="pod-zone R" data-pod="ai" style="top:34.10%;height:30.44%" role="button" aria-label="AI Assistant"></div>
-    <div class="pod-zone R" data-pod="terminal" style="top:60.77%;height:37.24%" role="button" aria-label="Terminal"></div>
-    <div class="pod-zone R" data-pod="music" style="top:60.25%;height:39.75%" role="button" aria-label="Dynamic Audio"></div>
-    <div class="pod-zone R" data-pod="scripts" style="top:60.04%;height:39.96%" role="button" aria-label="Script Runway"></div>
+    <div class="pod-zone L" data-pod="vitals" style="top:1.5%;height:25%" role="button" aria-label="Hardware Vitals"></div>
+    <div class="pod-zone L" data-pod="shelf" style="top:27%;height:23%" role="button" aria-label="Drop Shelf"></div>
+    <div class="pod-zone L" data-pod="clipboard" style="top:50.5%;height:22.5%" role="button" aria-label="Clipboard"></div>
+    <div class="pod-zone L" data-pod="notes" style="top:73.5%;height:24%" role="button" aria-label="Quick Notes"></div>
+    <div class="pod-zone R" data-pod="calendar" style="top:1.5%;height:18%" role="button" aria-label="Calendar Timeline"></div>
+    <div class="pod-zone R" data-pod="todo" style="top:20%;height:14.5%" role="button" aria-label="Reminders & Todos"></div>
+    <div class="pod-zone R" data-pod="ai" style="top:35%;height:21%" role="button" aria-label="AI Assistant"></div>
+    <div class="pod-zone R" data-pod="terminal" style="top:57%;height:12%" role="button" aria-label="Terminal"></div>
+    <div class="pod-zone R" data-pod="music" style="top:69.5%;height:13%" role="button" aria-label="Dynamic Audio"></div>
+    <div class="pod-zone R" data-pod="scripts" style="top:83%;height:13.5%" role="button" aria-label="Script Runway"></div>
     <img class="pod-img L" data-pod="vitals" src="assets/pods/drawer-vitals.webp" alt="Hardware Vitals 抽屉（实机截图）" style="left:0;top:2.93%;width:29.39%">
     <img class="pod-img L" data-pod="shelf" src="assets/pods/drawer-shelf.webp" alt="Drop Shelf 抽屉（实机截图）" style="left:0;top:28.66%;width:26.87%">
     <img class="pod-img L" data-pod="clipboard" src="assets/pods/drawer-clipboard.webp" alt="Clipboard 抽屉（实机截图）" style="left:0;top:28.03%;width:28.57%">
@@ -505,6 +505,14 @@ body.od-open .osx-replay{opacity:0;pointer-events:none}
     zones[n].addEventListener('click', function(){ stopAuto(); openPod(n); });
     imgs[n].addEventListener('mouseenter', function(){ clearTimeout(closeTimer); });
     imgs[n].addEventListener('mouseleave', schedClose);
+    imgs[n].addEventListener('mousemove', function(e){
+      var edge = imgs[n].classList.contains('L') ? 'L' : 'R';
+      Object.keys(zones).forEach(function(m){
+        if (m === openName || !zones[m].classList.contains(edge)) return;
+        var r = zones[m].getBoundingClientRect();
+        if (e.clientY >= r.top && e.clientY <= r.bottom) { clearTimeout(closeTimer); openPod(m); }
+      });
+    });
   });
   /* ---- 自动演示：假光标逐个悬停导轨 ---- */
   var seq=['todo','calendar','notes','ai','music','vitals'], autoIdx=0;
