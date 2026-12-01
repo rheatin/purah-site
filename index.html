@@ -199,9 +199,9 @@ body>nav{display:none!important}
 .osx-winbar .osx-title{position:absolute;left:50%;transform:translateX(-50%);font-size:13px;color:#5b5b66;font-weight:600;white-space:nowrap;font-family:-apple-system,"PingFang SC",sans-serif}
 .osx-winbar .osx-addr{margin-left:auto;font-size:11.5px;color:#8a8a93;background:rgba(0,0,0,.05);padding:3px 10px;border-radius:6px;font-family:"JetBrains Mono",monospace}
 /* ---- 导轨（与实机相同的 pod 布局） ---- */
-.osx-rail{position:fixed;top:0;bottom:0;width:36px;z-index:56}
+.osx-rail{position:fixed;top:0;bottom:0;width:44px;z-index:56}
 .osx-rail.left{left:0}.osx-rail.right{right:0}
-.osx-pod{position:absolute;width:36px;cursor:pointer;background:none;border:none;padding:0}
+.osx-pod{position:absolute;width:44px;cursor:pointer;background:none;border:none;padding:0;transition:top .45s cubic-bezier(.25,1.15,.35,1),height .45s cubic-bezier(.25,1.15,.35,1)}
 .osx-rail.left .osx-pod{left:0}.osx-rail.right .osx-pod{right:0}
 .osx-bar{position:absolute;top:0;bottom:0;width:7px;border-radius:4px;transition:width .25s cubic-bezier(.3,1.3,.4,1),box-shadow .25s}
 .osx-rail.left .osx-bar{left:0;background:linear-gradient(90deg,var(--pc) 0%,rgba(255,255,255,.35) 45%,var(--pc) 100%);box-shadow:2px 0 12px var(--pg),inset 0 0 2px rgba(255,255,255,.4)}
@@ -213,7 +213,7 @@ body>nav{display:none!important}
 .osx-pod.ringing .osx-sonar.s2{animation-delay:.36s}
 @keyframes osxSonar{0%{transform:scaleX(.6) scaleY(.5);opacity:.9}100%{transform:scaleX(2.6) scaleY(1.5);opacity:0}}
 /* ---- 抽屉 ---- */
-.osx-drawer{position:fixed;z-index:55;max-width:94vw;max-height:calc(100vh - 84px);overflow-y:auto;overflow-x:hidden;border-radius:16px;border:1px solid rgba(255,255,255,.1);background:rgba(19,20,26,.94);background:linear-gradient(155deg,rgba(255,255,255,.05),rgba(255,255,255,0) 40%),color-mix(in srgb,var(--pc) 13%,rgba(17,18,24,.95));backdrop-filter:blur(22px) saturate(1.4);-webkit-backdrop-filter:blur(22px) saturate(1.4);box-shadow:0 24px 60px rgba(0,0,0,.55);color:#e8ecf1;font-family:-apple-system,"PingFang SC","Noto Sans SC",sans-serif;font-size:13px;opacity:0;pointer-events:none;transition:opacity .28s ease,transform .4s cubic-bezier(.25,1.2,.35,1);scrollbar-width:none}
+.osx-drawer{position:fixed;z-index:55;max-width:94vw;max-height:calc(100vh - 48px);overflow-y:auto;overflow-x:hidden;border-radius:16px;border:1px solid rgba(255,255,255,.1);background:rgba(19,20,26,.94);background:linear-gradient(155deg,rgba(255,255,255,.05),rgba(255,255,255,0) 40%),color-mix(in srgb,var(--pc) 13%,rgba(17,18,24,.95));backdrop-filter:blur(22px) saturate(1.4);-webkit-backdrop-filter:blur(22px) saturate(1.4);box-shadow:0 24px 60px rgba(0,0,0,.55);color:#e8ecf1;font-family:-apple-system,"PingFang SC","Noto Sans SC",sans-serif;font-size:13px;opacity:0;pointer-events:none;transition:opacity .28s ease,transform .4s cubic-bezier(.25,1.2,.35,1);scrollbar-width:none}
 .osx-drawer::-webkit-scrollbar{display:none}
 .osx-drawer[data-edge="left"]{left:12px;transform:translateX(-16px) scale(.97);transform-origin:left center}
 .osx-drawer[data-edge="right"]{right:12px;transform:translateX(16px) scale(.97);transform-origin:right center}
@@ -452,7 +452,7 @@ body>nav{display:none!important}
 <!-- 音乐抽屉（右） -->
 <div class="osx-drawer" data-pod="music" data-edge="right" style="--pc:#FF2D55;width:360px;top:76.7%">
   <div class="od-head"><span class="od-ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 18.5a2.8 2.8 0 1 1-2-2.45V5.2c0-.4.26-.76.64-.88l9-2.4A1 1 0 0 1 18 2.9v12.1a2.8 2.8 0 1 1-2-2.45V6.1L9 7.97z"/></svg></span><h4>Dynamic Audio</h4><span class="od-badge">Apple Music</span>
-    <span class="od-tools"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4.5v-15L8 9H4z"/><path d="M16 9.5a4 4 0 0 1 0 5M18.2 7a7.5 7.5 0 0 1 0 10" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span style="font-size:11.5px;color:#ff5c7a;font-weight:600">Speakers</span><span class="sep"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3.1"/><path d="M12 3v2.6M12 18.4V21M3 12h2.6M18.4 12H21M5.6 5.6l1.9 1.9M16.5 16.5l1.9 1.9M18.4 5.6l-1.9 1.9M7.5 16.5l-1.9 1.9"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 4h6l-.8 6.5L17 14H7l2.8-3.5z"/><path d="M12 14v6.5"/></svg></span></div>
+    <span class="od-tools"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4.5v-15L8 9H4z"/><path d="M16 9.5a4 4 0 0 1 0 5M18.2 7a7.5 7.5 0 0 1 0 10" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span style="font-size:11.5px;color:#ff5c7a;font-weight:600">Speakers ⌄</span></span><span class="od-tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3.1"/><path d="M12 3v2.6M12 18.4V21M3 12h2.6M18.4 12H21M5.6 5.6l1.9 1.9M16.5 16.5l1.9 1.9M18.4 5.6l-1.9 1.9M7.5 16.5l-1.9 1.9"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 4h6l-.8 6.5L17 14H7l2.8-3.5z"/><path d="M12 14v6.5"/></svg></span></div>
   <div class="od-body">
     <div class="od-track"><span class="od-art"></span><div><h5>呼び声</h5><p>Vaundy</p></div>
       <button class="od-quote" id="osxQuoteBtn" aria-label="歌词菜单"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 5h6v8c0 3.5-2.2 5.8-5 6.5l-.7-1.8c1.5-.5 2.4-1.4 2.6-2.7H5zM14 5h6v8c0 3.5-2.2 5.8-5 6.5l-.7-1.8c1.5-.5 2.4-1.4 2.6-2.7H14z" transform="scale(0.92) translate(1,1)"/></svg></button></div>
@@ -492,7 +492,7 @@ body>nav{display:none!important}
 <!-- 终端抽屉（右） -->
 <div class="osx-drawer" data-pod="terminal" data-edge="right" style="--pc:#00F5D4;width:520px;top:63.6%">
   <div class="od-head"><span class="od-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="4" width="19" height="16" rx="3"/><path d="M6.5 9l3.5 3-3.5 3M12.5 15.5H18"/></svg></span><h4>Terminal</h4><span class="od-badge">● zsh&nbsp; 1</span><span style="color:#00F5D4;font-size:16px;font-weight:600">＋</span>
-    <span class="od-tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span style="font-size:11px;color:#c9d1da">A⃝</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v4h-4"/></svg><span class="sep"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3.1"/><path d="M12 3v2.6M12 18.4V21M3 12h2.6M18.4 12H21M5.6 5.6l1.9 1.9M16.5 16.5l1.9 1.9M18.4 5.6l-1.9 1.9M7.5 16.5l-1.9 1.9"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 4h6l-.8 6.5L17 14H7l2.8-3.5z"/><path d="M12 14v6.5"/></svg></span></div>
+    <span class="od-tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span style="font-size:11px;color:#c9d1da;font-weight:600">AA</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v4h-4"/></svg><span class="sep"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3.1"/><path d="M12 3v2.6M12 18.4V21M3 12h2.6M18.4 12H21M5.6 5.6l1.9 1.9M16.5 16.5l1.9 1.9M18.4 5.6l-1.9 1.9M7.5 16.5l-1.9 1.9"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 4h6l-.8 6.5L17 14H7l2.8-3.5z"/><path d="M12 14v6.5"/></svg></span></div>
   <div class="od-body">
     <div class="od-term">
       <div class="path">/&nbsp; 🔒</div>
@@ -521,7 +521,7 @@ body>nav{display:none!important}
 <!-- 生命体征抽屉（左） -->
 <div class="osx-drawer" data-pod="vitals" data-edge="left" style="--pc:#00E5A3;width:470px;top:14.6%">
   <div class="od-head"><span class="od-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 12h4l2.5-7 4.5 14 2.5-7h5.5"/></svg></span><h4>Hardware Vitals</h4><span class="od-badge" id="osxCpuChip">▦ CPU 16% ⌄</span>
-    <span class="od-tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3.1"/><path d="M12 3v2.6M12 18.4V21M3 12h2.6M18.4 12H21M5.6 5.6l1.9 1.9M16.5 16.5l1.9 1.9M18.4 5.6l-1.9 1.9M7.5 16.5l-1.9 1.9"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 4h6l-.8 6.5L17 14H7l2.8-3.5z"/><path d="M12 14v6.5"/></svg></span></div>
+    <span class="od-tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2.5V6M15 2.5V6M9 18v3.5M15 18v3.5M2.5 9H6M2.5 15H6M18 9h3.5M18 15h3.5"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.3 3.9 5.2 3.9 8.5s-1.3 6.2-3.9 8.5c-2.6-2.3-3.9-5.2-3.9-8.5s1.3-6.2 3.9-8.5z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M8.5 6h12M8.5 12h12M8.5 18h12"/><circle cx="4" cy="6" r="1.3" fill="currentColor"/><circle cx="4" cy="12" r="1.3" fill="currentColor"/><circle cx="4" cy="18" r="1.3" fill="currentColor"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3.1"/><path d="M12 3v2.6M12 18.4V21M3 12h2.6M18.4 12H21M5.6 5.6l1.9 1.9M16.5 16.5l1.9 1.9M18.4 5.6l-1.9 1.9M7.5 16.5l-1.9 1.9"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 4h6l-.8 6.5L17 14H7l2.8-3.5z"/><path d="M12 14v6.5"/></svg></span></div>
   <div class="od-body"><div class="od-vgrid">
     <div class="od-vcard" style="background:rgba(56,150,255,.09)"><span class="vl">CPU</span><span class="vv" style="color:#4fa3ff" id="osxCpuVal">16%</span><svg width="100%" height="14" viewBox="0 0 120 14" preserveAspectRatio="none" style="display:block;margin-top:7px"><polyline id="osxCpuSpark" points="0,10 10,9 20,10 30,8 40,9 50,10 60,7 70,9 80,10 90,8 100,9 110,10 120,8" fill="none" stroke="#4fa3ff" stroke-width="1.6" stroke-dasharray="2.5 3"/></svg><div class="vs">Usr 10% · Sys 5% · Load 1.8</div></div>
     <div class="od-vcard" style="background:rgba(168,85,247,.09)"><span class="vl">GPU</span><span class="vv" style="color:#c084fc" id="osxGpuVal">17%</span><svg width="100%" height="14" viewBox="0 0 120 14" preserveAspectRatio="none" style="display:block;margin-top:7px"><polyline points="0,9 12,10 24,9 36,10 48,8 60,10 72,9 84,10 96,9 108,10 120,9" fill="none" stroke="#c084fc" stroke-width="1.6" stroke-dasharray="2.5 3"/></svg><div class="vs">Apple M2 · Nominal</div></div>
@@ -537,7 +537,7 @@ body>nav{display:none!important}
 <!-- 货架抽屉（左） -->
 <div class="osx-drawer" data-pod="shelf" data-edge="left" style="--pc:#2ED573;width:300px;top:39.2%">
   <div class="od-head"><span class="od-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9.5h18l-1.6 9a2 2 0 0 1-2 1.5H6.6a2 2 0 0 1-2-1.5z"/><path d="M3 9.5c2.8 0 3.8 1.2 4.6 2.5h8.8c.8-1.3 1.8-2.5 4.6-2.5M8.5 4.5h7L17 9.5H7z"/></svg></span><h4>Drop Shelf</h4><span class="od-badge">3</span>
-    <span class="od-tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.3l2.4 2.4 4.6-5"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="#ff6b6b" stroke-width="1.9"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg><span class="sep"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3.1"/><path d="M12 3v2.6M12 18.4V21M3 12h2.6M18.4 12H21M5.6 5.6l1.9 1.9M16.5 16.5l1.9 1.9M18.4 5.6l-1.9 1.9M7.5 16.5l-1.9 1.9"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 4h6l-.8 6.5L17 14H7l2.8-3.5z"/><path d="M12 14v6.5"/></svg></span></div>
+    <span class="od-tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.3l2.4 2.4 4.6-5"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19V9M10 13h4"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="#ff6b6b" stroke-width="1.9"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg><span class="sep"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3.1"/><path d="M12 3v2.6M12 18.4V21M3 12h2.6M18.4 12H21M5.6 5.6l1.9 1.9M16.5 16.5l1.9 1.9M18.4 5.6l-1.9 1.9M7.5 16.5l-1.9 1.9"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 4h6l-.8 6.5L17 14H7l2.8-3.5z"/><path d="M12 14v6.5"/></svg></span></div>
   <div class="od-body">
     <div class="od-file"><span class="radio"></span><span class="thumb" style="background:linear-gradient(140deg,#2b6cb0,#d94f3d)">PNG</span><span><b>hero-shot.png</b><span class="fs">113 KB</span></span><span class="acts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1.5 12S5.5 4.5 12 4.5 22.5 12 22.5 12 18.5 19.5 12 19.5 1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3.5l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L12 17.3l-5.6 3.2 1.3-6.2L3 10l6.3-.7z"/></svg></span></div>
     <div class="od-file"><span class="radio"></span><span class="thumb" style="background:#14151a">Purah</span><span><b>logo-type.svg</b><span class="fs">254 bytes</span></span><span class="acts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1.5 12S5.5 4.5 12 4.5 22.5 12 22.5 12 18.5 19.5 12 19.5 1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3.5l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L12 17.3l-5.6 3.2 1.3-6.2L3 10l6.3-.7z"/></svg></span></div>
@@ -564,7 +564,7 @@ body>nav{display:none!important}
 <!-- 笔记抽屉（左） -->
 <div class="osx-drawer" data-pod="notes" data-edge="left" style="--pc:#FFD166;width:340px;top:85%">
   <div class="od-head"><span class="od-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3.5" width="16" height="17" rx="2.5"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></span><h4>Quick Notes</h4><span class="od-badge" style="color:#7db4ff;background:rgba(79,131,255,.14)">🗎 Design notes ⌄</span><span style="width:8px;height:8px;border-radius:50%;background:#4f83ff;flex:none"></span>
-    <span class="od-tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" stroke="#ffd166"><path d="M12 3.5l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L12 17.3l-5.6 3.2 1.3-6.2L3 10l6.3-.7z"/></svg><span class="sep"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3.1"/><path d="M12 3v2.6M12 18.4V21M3 12h2.6M18.4 12H21M5.6 5.6l1.9 1.9M16.5 16.5l1.9 1.9M18.4 5.6l-1.9 1.9M7.5 16.5l-1.9 1.9"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 4h6l-.8 6.5L17 14H7l2.8-3.5z"/><path d="M12 14v6.5"/></svg></span></div>
+    <span class="od-tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.3-4.3"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 4l1.6 4.4L18 10l-4.4 1.6L12 16l-1.6-4.4L6 10l4.4-1.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" stroke="#ffd166"><path d="M12 3.5l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L12 17.3l-5.6 3.2 1.3-6.2L3 10l6.3-.7z"/></svg><span class="sep"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3.1"/><path d="M12 3v2.6M12 18.4V21M3 12h2.6M18.4 12H21M5.6 5.6l1.9 1.9M16.5 16.5l1.9 1.9M18.4 5.6l-1.9 1.9M7.5 16.5l-1.9 1.9"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 4h6l-.8 6.5L17 14H7l2.8-3.5z"/><path d="M12 14v6.5"/></svg></span></div>
   <div class="od-body">
     <div class="od-note-title">Design notes</div>
     <div class="od-note-body">
@@ -846,6 +846,8 @@ body>nav{display:none!important}
   var pods=Array.prototype.slice.call(document.querySelectorAll('.osx-pod'));
   var drawers={};
   document.querySelectorAll('.osx-drawer').forEach(function(d){ drawers[d.getAttribute('data-pod')]=d; d.style.translate='0 -50%'; });
+  var podOrig={};
+  pods.forEach(function(p){ podOrig[p.getAttribute('data-pod')]={top:p.style.top,height:p.style.height}; });
   var cursor=document.getElementById('osxCursor');
   var hint=document.getElementById('osxHint');
   var badge=document.getElementById('osxBadge');
@@ -867,22 +869,31 @@ body>nav{display:none!important}
   }
   tickClock(); setInterval(tickClock,15000);
 
-  /* ---------- 抽屉开关 ---------- */
-  function positionDrawer(d){
-    var h=d.offsetHeight, vh=window.innerHeight;
-    var topPct=parseFloat(d.style.top)||50;
-    var center=vh*topPct/100;
-    var min=44+h/2, max=vh-10-h/2;
-    if(max<min) center=44+h/2; else center=Math.max(min,Math.min(max,center));
-    d.style.top=center+'px';
+  /* ---------- 抽屉开关：抽屉与 pod 同高同位（实机规则） ---------- */
+  function restoreBar(name){
+    var p=podEl(name); if(!p||!podOrig[name]) return;
+    p.style.top=podOrig[name].top; p.style.height=podOrig[name].height;
   }
   function openPod(name){
     if(openName===name) return;
+    var prev=openName;
     closePods();
+    if(prev) restoreBar(prev);
     openName=name;
     pods.forEach(function(p){ p.classList.toggle('on',p.getAttribute('data-pod')===name); });
-    var d=drawers[name]; if(!d) return;
-    d.classList.add('open'); positionDrawer(d);
+    var pod=podEl(name), d=drawers[name]; if(!pod||!d) return;
+    d.classList.add('open');
+    /* 先量内容高度，再让抽屉与导轨条落在同一段竖直区间 */
+    var vh=window.innerHeight;
+    var contentH=d.scrollHeight;
+    var h=Math.min(contentH,Math.round(vh*0.88));
+    var pr=pod.getBoundingClientRect();
+    var top=pr.top-(h-pr.height)/2;
+    top=Math.max(40,Math.min(top,vh-h-8));
+    d.style.height=h+'px';
+    d.style.top=(top+h/2)+'px';
+    pod.style.top=top+'px';
+    pod.style.height=h+'px';
     if(name==='music') setPlaying(true);
     if(name==='vitals') startVitals();
     if(name==='terminal') setTimeout(function(){ var g=document.getElementById('osxTermGen'); if(g&&openName==='terminal') g.style.opacity='1'; },1000);
@@ -890,6 +901,7 @@ body>nav{display:none!important}
   function closePods(){
     if(openName==='music') setPlaying(false);
     if(openName==='vitals') stopVitals();
+    if(openName) restoreBar(openName);
     openName=null;
     pods.forEach(function(p){ p.classList.remove('on'); });
     Object.keys(drawers).forEach(function(k){ drawers[k].classList.remove('open'); });
@@ -897,6 +909,8 @@ body>nav{display:none!important}
   }
   function scheduleClose(){ clearTimeout(closeTimer); closeTimer=setTimeout(function(){ if(mode==='user') closePods(); },500); }
   function cancelClose(){ clearTimeout(closeTimer); }
+  var rzTimer=null;
+  window.addEventListener('resize',function(){ clearTimeout(rzTimer); rzTimer=setTimeout(function(){ if(openName){ var n=openName; openName=null; openPod(n); } },180); });
 
   /* ---------- 音乐 ---------- */
   var playing=false, sec=23, lyricIdx=1, musicTimer=null;
@@ -1004,6 +1018,12 @@ body>nav{display:none!important}
   var cur={x:innerWidth*0.6,y:innerHeight*0.6};
   function placeCursor(){ cursor.style.transform='translate('+cur.x+'px,'+cur.y+'px)'; }
   function centerOf(el){ var e=el.getBoundingClientRect(); return {x:e.left+e.width/2,y:e.top+e.height/2}; }
+  function barCenterOf(el){
+    var e=el.getBoundingClientRect();
+    var bar=el.querySelector('.osx-bar'); var bx=e.left+e.width/2;
+    if(bar){ var b=bar.getBoundingClientRect(); bx=b.left+b.width/2; }
+    return {x:bx,y:e.top+e.height/2};
+  }
   function moveCursorTo(x,y,dur){
     var from={x:cur.x,y:cur.y}; cur={x:x,y:y};
     var a=cursor.animate([{transform:'translate('+from.x+'px,'+from.y+'px)'},{transform:'translate('+x+'px,'+y+'px)'}],{duration:dur||900,easing:'cubic-bezier(.35,.65,.25,1)',fill:'forwards'});
@@ -1024,7 +1044,7 @@ body>nav{display:none!important}
     hint.classList.remove('show'); badge.classList.add('show');
     cur={x:innerWidth*0.58,y:innerHeight*0.6}; placeCursor(); cursor.style.opacity='1';
     await sleep(700); if(my!==autoToken) return;
-    var c=centerOf(podEl('todo')); await moveCursorTo(c.x,c.y,1000); if(my!==autoToken) return;
+    var c=barCenterOf(podEl('todo')); await moveCursorTo(c.x,c.y,1000); if(my!==autoToken) return;
     await sleep(480); if(my!==autoToken) return;
     openPod('todo');
     await sleep(650); if(my!==autoToken) return;
@@ -1032,17 +1052,17 @@ body>nav{display:none!important}
     if(box){ var b=centerOf(box); await moveCursorTo(b.x,b.y,600); if(my!==autoToken) return;
       await clickFx(); if(my!==autoToken) return; box.click(); }
     await sleep(1250); if(my!==autoToken) return;
-    c=centerOf(podEl('music')); await moveCursorTo(c.x,c.y,850); if(my!==autoToken) return;
+    c=barCenterOf(podEl('music')); await moveCursorTo(c.x,c.y,850); if(my!==autoToken) return;
     await sleep(420); if(my!==autoToken) return;
     openPod('music');
     await sleep(2800); if(my!==autoToken) return;
     var cal=podEl('calendar'); cal.classList.add('ringing');
-    c=centerOf(cal); await moveCursorTo(c.x,c.y,850); if(my!==autoToken) return;
+    c=barCenterOf(cal); await moveCursorTo(c.x,c.y,850); if(my!==autoToken) return;
     await sleep(400); if(my!==autoToken) return;
     openPod('calendar');
     await sleep(2000); if(my!==autoToken) return;
     cal.classList.remove('ringing');
-    c=centerOf(podEl('clipboard')); await moveCursorTo(c.x,c.y,1050); if(my!==autoToken) return;
+    c=barCenterOf(podEl('clipboard')); await moveCursorTo(c.x,c.y,1050); if(my!==autoToken) return;
     await sleep(420); if(my!==autoToken) return;
     openPod('clipboard');
     await sleep(1500); if(my!==autoToken) return;
@@ -1062,7 +1082,7 @@ body>nav{display:none!important}
     var name=pod.getAttribute('data-pod');
     pod.addEventListener('mouseenter',function(){
       takeover(); mode='user'; cancelClose(); clearTimeout(dwellTimer);
-      dwellTimer=setTimeout(function(){ openPod(name); },170);
+      dwellTimer=setTimeout(function(){ openPod(name); },120);
     });
     pod.addEventListener('mouseleave',function(){ clearTimeout(dwellTimer); scheduleClose(); });
     pod.addEventListener('click',function(){
