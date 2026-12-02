@@ -214,7 +214,7 @@ body.od-open .osx-replay{opacity:0;pointer-events:none}
   .osx-in{width:100vw}
   .osx-window{margin:calc(65.03vw + 14px) 6px 60px;border-radius:12px}
   .osx-winbar .osx-addr{display:none}
-  .osx-badge{right:12px;top:10px}
+  .osx-badge{right:12px;top:10px;font-size:11px;padding:5px 10px;max-width:72vw}
   .osx-replay{right:12px;bottom:64px}
   .osx-hint{max-width:92vw;white-space:normal;text-align:center}
 }
@@ -503,11 +503,12 @@ body.od-open .osx-replay{opacity:0;pointer-events:none}
       replay=document.getElementById('osxReplay'), cursor=document.getElementById('osxCursor');
   function openPod(n){ if(openName===n) return; closeAll(); openName=n; if(imgs[n]) imgs[n].classList.add('open'); document.body.classList.add('od-open'); }
   function closeAll(){ if(openName&&imgs[openName]) imgs[openName].classList.remove('open'); openName=null; document.body.classList.remove('od-open'); }
-  function schedClose(){ clearTimeout(closeTimer); closeTimer=setTimeout(closeAll, 280); }
+  var lastClickOpenAt=0;
+  function schedClose(){ clearTimeout(closeTimer); var d=(Date.now()-lastClickOpenAt<600)?1500:280; closeTimer=setTimeout(closeAll, d); }
   Object.keys(zones).forEach(function(n){
     zones[n].addEventListener('mouseenter', function(){ stopAuto(); clearTimeout(closeTimer); openPod(n); });
     zones[n].addEventListener('mouseleave', schedClose);
-    zones[n].addEventListener('click', function(){ stopAuto(); openPod(n); });
+    zones[n].addEventListener('click', function(){ stopAuto(); clearTimeout(closeTimer); if(openName===n){ closeAll(); } else { openPod(n); lastClickOpenAt=Date.now(); } });
     imgs[n].addEventListener('mouseenter', function(){ clearTimeout(closeTimer); });
     imgs[n].addEventListener('mouseleave', schedClose);
     imgs[n].addEventListener('mousemove', function(e){
