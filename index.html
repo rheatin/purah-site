@@ -186,6 +186,8 @@ body>nav{display:none!important}
 .pod-img.L{transform:translateX(-106%)}
 .pod-img.R{transform:translateX(106%)}
 .pod-img.open{opacity:1;transform:translateX(0);pointer-events:auto}
+/* hero/section 自身兼 .wrap 时，其 padding 覆盖了 .wrap 的水平内边距——在此恢复 */
+.osx-winbody .wrap{padding-left:20px;padding-right:20px}
 /* ---- 中央窗口 ---- */
 .osx-window{position:relative;z-index:2;max-width:1060px;margin:56px auto 70px;background:#fdfdfe;border-radius:16px;box-shadow:0 34px 90px rgba(1,6,16,.6),0 4px 18px rgba(1,6,16,.45);overflow:hidden}
 .osx-winbar{height:42px;background:linear-gradient(#f8f8fa,#ededf1);display:flex;align-items:center;padding:0 14px;gap:8px;border-bottom:1px solid #dcdce2;position:relative}
