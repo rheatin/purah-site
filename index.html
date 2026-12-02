@@ -178,7 +178,7 @@ body>nav{display:none!important}
 /* 桌面舞台：整张实机截图作底图，抽屉截图与底图共用同一坐标系（1470x956pt）与同一缩放 */
 .osx-stage{position:fixed;inset:0;z-index:0;overflow:hidden;background:#04070c}
 .osx-stage2{position:fixed;inset:0;z-index:60;overflow:hidden;pointer-events:none}
-.osx-in{position:absolute;left:50%;top:50%;width:min(100vw,153.77vh);aspect-ratio:1470/956;transform:translate(-50%,-50%)}
+.osx-in{position:absolute;left:50%;top:0;width:min(100%,153.77vh);aspect-ratio:1470/956;transform:translate(-50%,0)}
 .osx-bg{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none}
 .pod-zone{position:absolute;width:3.6%;z-index:40;cursor:pointer;pointer-events:auto}
 .pod-zone.L{left:0}.pod-zone.R{right:0}
@@ -211,7 +211,7 @@ body.od-open .osx-replay{opacity:0;pointer-events:none}
 @media(max-width:820px){
   /* 手机：舞台改为整宽横幅（整张桌面完整可见、导轨可达），内容窗顺流排在其下 */
   .osx-stage,.osx-stage2{position:absolute;height:65.03vw}
-  .osx-in{width:100vw}
+  .osx-in{width:100%}
   .osx-window{margin:calc(65.03vw + 14px) 6px 60px;border-radius:12px}
   .osx-winbar .osx-addr{display:none}
   .osx-badge{right:12px;top:10px;font-size:11px;padding:5px 10px;max-width:72vw}
