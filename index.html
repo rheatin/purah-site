@@ -511,13 +511,26 @@ body.od-open .osx-replay{opacity:0;pointer-events:none}
     zones[n].addEventListener('click', function(){ stopAuto(); clearTimeout(closeTimer); if(openName===n){ closeAll(); } else { openPod(n); lastClickOpenAt=Date.now(); } });
     imgs[n].addEventListener('mouseenter', function(){ clearTimeout(closeTimer); });
     imgs[n].addEventListener('mouseleave', schedClose);
+    function podAtY(edge, y){
+      var found = null;
+      Object.keys(zones).forEach(function(m){
+        if (!zones[m].classList.contains(edge)) return;
+        var r = zones[m].getBoundingClientRect();
+        if (y >= r.top && y <= r.bottom) found = m;
+      });
+      return found;
+    }
     imgs[n].addEventListener('mousemove', function(e){
       var edge = imgs[n].classList.contains('L') ? 'L' : 'R';
-      Object.keys(zones).forEach(function(m){
-        if (m === openName || !zones[m].classList.contains(edge)) return;
-        var r = zones[m].getBoundingClientRect();
-        if (e.clientY >= r.top && e.clientY <= r.bottom) { clearTimeout(closeTimer); openPod(m); }
-      });
+      var m = podAtY(edge, e.clientY);
+      if (m && m !== openName) { clearTimeout(closeTimer); openPod(m); }
+    });
+    imgs[n].addEventListener('click', function(e){
+      var edge = imgs[n].classList.contains('L') ? 'L' : 'R';
+      var m = podAtY(edge, e.clientY);
+      if (!m) return;
+      stopAuto(); clearTimeout(closeTimer);
+      if (openName === m) closeAll(); else { openPod(m); lastClickOpenAt = Date.now(); }
     });
   });
   /* ---- 自动演示：假光标逐个悬停导轨 ---- */
