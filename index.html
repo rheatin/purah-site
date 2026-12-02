@@ -207,9 +207,12 @@ body>nav{display:none!important}
 .osx-replay:hover{background:rgba(30,33,42,.85)}
 body.od-open .osx-replay{opacity:0;pointer-events:none}
 @media(max-width:820px){
-  .osx-window{margin:46px 6px 60px;border-radius:12px}
+  /* 手机：舞台改为整宽横幅（整张桌面完整可见、导轨可达），内容窗顺流排在其下 */
+  .osx-stage,.osx-stage2{position:absolute;height:65.03vw}
+  .osx-in{width:100vw}
+  .osx-window{margin:calc(65.03vw + 14px) 6px 60px;border-radius:12px}
   .osx-winbar .osx-addr{display:none}
-  .osx-badge{right:12px}
+  .osx-badge{right:12px;top:10px}
   .osx-replay{right:12px;bottom:64px}
   .osx-hint{max-width:92vw;white-space:normal;text-align:center}
 }
@@ -540,6 +543,12 @@ body.od-open .osx-replay{opacity:0;pointer-events:none}
     cursor.style.opacity='1'; drawCursor(); playStep(); }
   function stopAuto(){ if(!auto) return; auto=false; clearTimeout(autoTimer); if(raf) cancelAnimationFrame(raf);
     badge.classList.remove('show'); cursor.style.opacity='0'; hint.classList.add('show'); replay.style.display=''; }
+  document.addEventListener('click', function(e){
+    if (!e.target.closest('.pod-zone') && !e.target.closest('.pod-img')) closeAll();
+  });
+  if (window.matchMedia && matchMedia('(pointer:coarse)').matches) {
+    var hs = hint.querySelectorAll('span'); if (hs.length > 1) hs[1].textContent = '整个页面就是一台装了 Purah 的 Mac —— 点一点屏幕左右边缘的彩色导轨试试';
+  }
   document.addEventListener('mousemove', stopAuto, {passive:true});
   replay.addEventListener('click', function(){ closeAll(); startAuto(); });
   window.addEventListener('load', function(){ setTimeout(startAuto, 700); });
