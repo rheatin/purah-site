@@ -506,9 +506,12 @@ body.od-open .osx-replay{opacity:0;pointer-events:none}
   var lastClickOpenAt=0;
   function schedClose(){ clearTimeout(closeTimer); var d=(Date.now()-lastClickOpenAt<600)?1500:280; closeTimer=setTimeout(closeAll, d); }
   Object.keys(zones).forEach(function(n){
-    zones[n].addEventListener('mouseenter', function(){ stopAuto(); clearTimeout(closeTimer); openPod(n); });
+    var lastHoverOpenAt=0;
+    zones[n].addEventListener('mouseenter', function(){ stopAuto(); clearTimeout(closeTimer); openPod(n); lastHoverOpenAt=Date.now(); });
     zones[n].addEventListener('mouseleave', schedClose);
-    zones[n].addEventListener('click', function(){ stopAuto(); clearTimeout(closeTimer); if(openName===n){ closeAll(); } else { openPod(n); lastClickOpenAt=Date.now(); } });
+    zones[n].addEventListener('click', function(){ stopAuto(); clearTimeout(closeTimer);
+      if(openName===n && Date.now()-lastHoverOpenAt<1000){ lastClickOpenAt=Date.now(); return; }
+      if(openName===n){ closeAll(); } else { openPod(n); lastClickOpenAt=Date.now(); } });
     imgs[n].addEventListener('mouseenter', function(){ clearTimeout(closeTimer); });
     imgs[n].addEventListener('mouseleave', schedClose);
     function podAtY(edge, y){
