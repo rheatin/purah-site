@@ -320,7 +320,8 @@ kbd{background:linear-gradient(180deg,#fffefb,#eee7d7);border-color:var(--line2)
 @container (max-width:640px){ .osx-menubar .mb-item{display:none} }
 </style>
 
-<div class="osx-stage"><div class="osx-in"><img class="osx-bg" src="assets/pods/desktop-bg.webp" alt="" aria-hidden="true">
+<div class="osx-stage"><div class="osx-in"><img class="osx-bg" src="assets/pods/desktop-bg.webp" alt="" aria-hidden="true"></div></div>
+<div class="osx-stage2"><div class="osx-in">
     <div class="osx-menubar" aria-hidden="true">
       <span class="mb-logo"><svg viewBox="0 0 384 512"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg></span>
       <span class="mb-app">Finder</span>
@@ -332,8 +333,7 @@ kbd{background:linear-gradient(180deg,#fffefb,#eee7d7);border-color:var(--line2)
         <span class="mb-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="3" width="19" height="8" rx="4"/><rect x="2.5" y="13" width="19" height="8" rx="4"/><circle cx="8.5" cy="7" r="2.2" fill="currentColor" stroke="none"/><circle cx="15.5" cy="17" r="2.2" fill="currentColor" stroke="none"/></svg></span>
         <span class="mb-clock" id="mbClock">—</span>
       </span>
-    </div></div></div>
-<div class="osx-stage2"><div class="osx-in">
+    </div>
     <div class="pod-zone L" data-pod="vitals" style="top:1.5%;height:25%" role="button" aria-label="Hardware Vitals"></div>
     <div class="pod-zone L" data-pod="shelf" style="top:27%;height:23%" role="button" aria-label="Drop Shelf"></div>
     <div class="pod-zone L" data-pod="clipboard" style="top:50.5%;height:22.5%" role="button" aria-label="Clipboard"></div>
@@ -620,8 +620,9 @@ kbd{background:linear-gradient(180deg,#fffefb,#eee7d7);border-color:var(--line2)
   function schedClose(){ clearTimeout(closeTimer); var d=(Date.now()-lastClickOpenAt<600)?1500:280; closeTimer=setTimeout(closeAll, d); }
   Object.keys(zones).forEach(function(n){
     var lastHoverOpenAt=0;
-    zones[n].addEventListener('mouseenter', function(){ stopAuto(); clearTimeout(closeTimer); openPod(n); lastHoverOpenAt=Date.now(); });
-    zones[n].addEventListener('mouseleave', schedClose);
+    var dwellTimer=null;
+    zones[n].addEventListener('mouseenter', function(){ clearTimeout(closeTimer); clearTimeout(dwellTimer); dwellTimer=setTimeout(function(){ stopAuto(); openPod(n); lastHoverOpenAt=Date.now(); }, 200); });
+    zones[n].addEventListener('mouseleave', function(){ clearTimeout(dwellTimer); schedClose(); });
     zones[n].addEventListener('click', function(){ stopAuto(); clearTimeout(closeTimer);
       if(openName===n && Date.now()-lastHoverOpenAt<1000){ lastClickOpenAt=Date.now(); return; }
       if(openName===n){ closeAll(); } else { openPod(n); lastClickOpenAt=Date.now(); } });
@@ -650,7 +651,7 @@ kbd{background:linear-gradient(180deg,#fffefb,#eee7d7);border-color:var(--line2)
     });
   });
   /* ---- 自动演示：假光标逐个悬停导轨 ---- */
-  var seq=['todo','calendar','notes','ai','music','vitals'], autoIdx=0;
+  var seq=['todo','calendar','ai','music','vitals'], autoIdx=0;
   var auto=false, started=false, raf=null, autoTimer=null;
   var cx=window.innerWidth*0.5, cy=window.innerHeight*0.45;
   function drawCursor(){ cursor.style.transform='translate('+cx+'px,'+cy+'px)'; }
@@ -684,6 +685,8 @@ kbd{background:linear-gradient(180deg,#fffefb,#eee7d7);border-color:var(--line2)
   document.addEventListener('mousemove', stopAuto, {passive:true});
   replay.addEventListener('click', function(){ closeAll(); startAuto(); });
   window.addEventListener('load', function(){ setTimeout(startAuto, 700); });
+  window.addEventListener('scroll', function(){ if(openName) closeAll(); }, {passive:true});
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeAll(); });
   if(document.readyState==='complete') setTimeout(startAuto, 700);
 })();
 
